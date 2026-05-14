@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>UPI Fraud Detection</title>
+</head>
+
+<body>
+
+    <h1>UPI Fraud Detection System</h1>
+
+    <input type="number" id="amount" placeholder="Enter Amount">
+    <br><br>
+
+    <input type="number" id="device" placeholder="Device Type">
+    <br><br>
+
+    <input type="number" id="location" placeholder="Location Risk">
+    <br><br>
+
+    <input type="number" id="frequency" placeholder="Transaction Frequency">
+    <br><br>
+
+    <button onclick="checkFraud()">
+        Predict Fraud
+    </button>
+
+    <h2 id="result"></h2>
+
+    <script>
+
+        async function checkFraud() {
+
+            let amount = Number(document.getElementById("amount").value);
+
+            let device = Number(document.getElementById("device").value);
+
+            let location = Number(document.getElementById("location").value);
+
+            let frequency = Number(document.getElementById("frequency").value);
+
+            const response = await fetch(
+                "http://127.0.0.1:5000/predict",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+
+                        features: [
+
+                            amount,
+                            device,
+                            location,
+                            frequency,
+
+                            1,2,3,4,5,6,
+                            7,8,9,10,11,12,
+                            13,14,15,16,17,18,
+                            19,20,21,22,23,24,
+                            25,26,27,28,29,30,
+                            31,32,33,34,35
+
+                        ]
+
+                    })
+
+                }
+            );
+
+            const data = await response.json();
+
+            if (data.prediction) {
+
+                document.getElementById("result").innerText =
+                    "Prediction: " + data.prediction;
+
+            }
+
+            else {
+
+                document.getElementById("result").innerText =
+                    "Error: " + data.error;
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
